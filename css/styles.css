@@ -1072,7 +1072,7 @@ h2 {
 	height: 40px;
 	flex-shrink: 0;
 	border-radius: 999px;
-	color: #fff;
+	color: var(--color-primary);
 }
 .location__map {
 	min-height: 320px;
@@ -1352,7 +1352,7 @@ h2 {
 	height: 40px;
 	flex-shrink: 0;
 	border-radius: 999px;
-	color: #fff;
+	color: var(--color-primary);
 }
 .contact__map {
 	min-height: 320px;
