@@ -74,6 +74,7 @@ h2 {
 	}
 }
 
+/* ---- Utilidades base: layout, texto e iconos ---- */
 .container {
 	max-width: 1152px;
 	margin: 0 auto;
@@ -555,6 +556,7 @@ h2 {
 	font-size: 1rem;
 	font-weight: 800;
 	color: var(--color-ink);
+	font-variant-numeric: tabular-nums;
 }
 .floating-card__label {
 	display: block;
@@ -612,6 +614,7 @@ h2 {
 	font-weight: 800;
 	color: var(--color-ink);
 	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
 }
 .quicklinks__label {
 	display: block;
@@ -620,8 +623,31 @@ h2 {
 }
 
 /* ============================================================
-   Testimonios
+   Contadores animados (números que suben progresivamente)
+   Ver js/main.js → initCounters(). El span con la clase
+   .js-counter arranca en 0 y sube hasta data-target cuando
+   entra en pantalla; esta regla solo evita que el ancho del
+   texto "brinque" mientras cambian los dígitos.
    ============================================================ */
+.js-counter {
+	font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Cuadrículas de tarjetas y testimonios
+   ============================================================ */
+.cards-grid {
+	display: grid;
+	gap: 20px;
+}
+@media (min-width: 640px) {
+	.cards-grid { grid-template-columns: repeat(2, 1fr); }
+	.cards-grid--3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+	.cards-grid--3 { grid-template-columns: repeat(3, 1fr); }
+}
+
 .testimonials {
 	background: var(--color-surface);
 }
@@ -653,18 +679,6 @@ h2 {
 	text-align: center;
 	font-size: 0.85rem;
 	color: rgba(15, 18, 34, 0.55);
-}
-
-.cards-grid {
-	display: grid;
-	gap: 20px;
-}
-@media (min-width: 640px) {
-	.cards-grid { grid-template-columns: repeat(2, 1fr); }
-	.cards-grid--3 { grid-template-columns: repeat(2, 1fr); }
-}
-@media (min-width: 1024px) {
-	.cards-grid--3 { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* ============================================================
@@ -704,6 +718,91 @@ h2 {
 }
 .profile__body p.section-lead {
 	max-width: 40rem;
+}
+
+/* Insignia flotante sobre la fotografía (p. ej. "Cédula vigente") */
+.pill-card {
+	position: absolute;
+	top: -20px;
+	right: -20px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	border-radius: 999px;
+	padding: 8px 16px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: var(--color-ink);
+	box-shadow: var(--shadow-soft);
+}
+@media (min-width: 640px) {
+	.pill-card { right: -32px; }
+}
+
+/* Logos de formación académica, debajo de la fotografía del doctor */
+.profile__credentials {
+	margin-top: 28px;
+	text-align: center;
+}
+.profile__credentials-title {
+	font-size: 0.72rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: rgba(15, 18, 34, 0.45);
+	margin-bottom: 14px;
+}
+.profile__credentials-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 18px;
+}
+.profile__credentials-logo {
+	height: 30px;
+	width: auto;
+	max-width: 96px;
+	object-fit: contain;
+	filter: grayscale(15%);
+	opacity: 0.9;
+}
+
+/* Lista de puntos destacados junto al texto del perfil */
+.specialty-list {
+	margin-top: 32px;
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+}
+.specialty-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+}
+.specialty-item__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	flex-shrink: 0;
+	border-radius: 999px;
+	background: #fff;
+	color: var(--color-primary);
+	box-shadow: var(--shadow-soft);
+}
+.specialty-item__title {
+	display: block;
+	font-weight: 700;
+	color: var(--color-ink);
+}
+.specialty-item__text {
+	display: block;
+	margin-top: 4px;
+	font-size: 0.9rem;
+	line-height: 1.6;
+	color: rgba(15, 18, 34, 0.6);
 }
 
 /* ============================================================
@@ -840,7 +939,7 @@ h2 {
 }
 
 /* ============================================================
-   Servicios con imagen
+   Servicios y procedimientos
    ============================================================ */
 .services {
 	background: var(--color-surface);
@@ -909,60 +1008,7 @@ h2 {
 	margin-top: 2px;
 }
 
-.pill-card {
-	position: absolute;
-	top: -20px;
-	right: -20px;
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	border-radius: 999px;
-	padding: 8px 16px;
-	font-size: 0.75rem;
-	font-weight: 700;
-	color: var(--color-ink);
-	box-shadow: var(--shadow-soft);
-}
-@media (min-width: 640px) {
-	.pill-card { right: -32px; }
-}
-
-.specialty-list {
-	margin-top: 32px;
-	display: flex;
-	flex-direction: column;
-	gap: 22px;
-}
-.specialty-item {
-	display: flex;
-	align-items: flex-start;
-	gap: 16px;
-}
-.specialty-item__icon {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 44px;
-	height: 44px;
-	flex-shrink: 0;
-	border-radius: 999px;
-	background: #fff;
-	color: var(--color-primary);
-	box-shadow: var(--shadow-soft);
-}
-.specialty-item__title {
-	display: block;
-	font-weight: 700;
-	color: var(--color-ink);
-}
-.specialty-item__text {
-	display: block;
-	margin-top: 4px;
-	font-size: 0.9rem;
-	line-height: 1.6;
-	color: rgba(15, 18, 34, 0.6);
-}
-
+/* Listas con viñeta usada en las páginas de detalle de servicios */
 .service-detail__list {
 	margin-top: 16px;
 	display: flex;
@@ -985,6 +1031,14 @@ h2 {
 	margin-top: 7px;
 	border-radius: 999px;
 	background: var(--color-accent);
+}
+
+/* Agrupa los bloques de la página de Servicios con espaciado vertical */
+.services-page__group {
+	margin-top: 64px;
+}
+.services-page__group:first-child {
+	margin-top: 0;
 }
 
 /* ============================================================
@@ -1015,6 +1069,7 @@ h2 {
 	font-size: 2rem;
 	font-weight: 800;
 	color: var(--color-primary);
+	font-variant-numeric: tabular-nums;
 }
 @media (min-width: 640px) {
 	.stats__value { font-size: 2.4rem; }
@@ -1095,7 +1150,7 @@ h2 {
 }
 
 /* ============================================================
-   Franjas de logos (aseguradoras / formación / pagos)
+   Franjas de logos: formación, aseguradoras y pagos
    ============================================================ */
 .logo-strip {
 	background: #fff;
@@ -1156,6 +1211,21 @@ h2 {
 	margin-top: 12px;
 	font-size: 0.82rem;
 	color: rgba(15, 18, 34, 0.5);
+}
+
+/* Carrusel de aseguradoras (biblioteca Swiper, ver js/main.js →
+   initInsuranceCarousel). Swiper aporta su propio CSS base;
+   aquí solo centramos el contenido de cada slide. */
+.insurance-swiper {
+	padding: 6px 0;
+}
+.insurance-swiper .swiper-wrapper {
+	align-items: center;
+}
+.insurance-swiper .swiper-slide {
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
 /* ============================================================
@@ -1286,6 +1356,8 @@ h2 {
 	line-height: 1.7;
 	color: rgba(15, 18, 34, 0.6);
 }
+
+/* Contenido legal (aviso de privacidad) */
 .legal-content {
 	max-width: 42rem;
 }
@@ -1367,19 +1439,7 @@ h2 {
 	border: 0;
 }
 
-/* ============================================================
-   Grupos de la página de Servicios
-   ============================================================ */
-.services-page__group {
-	margin-top: 64px;
-}
-.services-page__group:first-child {
-	margin-top: 0;
-}
-
-/* ============================================================
-   Formulario de contacto
-   ============================================================ */
+/* Formulario de contacto */
 .contact-form {
 	border-radius: var(--radius-lg);
 	background: #fff;
